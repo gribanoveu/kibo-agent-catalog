@@ -1,0 +1,10 @@
+{
+  "command": "npx",
+  "args": [
+    "-y",
+    "@gribanoveu/mcp-thrift-bridge"
+  ],
+  "env": {
+    "MCP_THRIFT_CONFIG": ".kibo/thrift-bridge.yaml"
+  }
+}

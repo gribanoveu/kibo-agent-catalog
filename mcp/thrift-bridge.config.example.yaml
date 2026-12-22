@@ -1,0 +1,25 @@
+# mcp-thrift-bridge config — the file the server reads from the open folder.
+# Installed once as .kibo/thrift-bridge.yaml; edit bridge.url and the services
+# to the ones you call. Only the services listed under services reach the model.
+
+bridge:
+  # the service behind the JSON bridge (thrift-rest-bridge): GET /services and the call proxy
+  url: https://thrift-bridge.example.com/api/thrift-rest-bridge-api
+  timeoutMs: 30000
+
+# userData fields: a string is filled in by the server, null means the model
+# supplies it when the operation's schema needs it. A missing field never
+# blocks the call — the operation's own schema decides.
+userData:
+  id: null
+  authorizedApplicationId: mcp
+  projectId: my-project
+  customerId: null
+
+# service FQCN (with or without .Client) -> thrift endpoint.
+# The path is not always /tapi: /tapi/v2, /accounts, /org-api, /tapi/currentTime occur.
+services:
+  com.example.thrift.tax.TaxApiService:
+    endpoint: https://thrift-bridge.example.com/tax-api/tapi
+  com.example.thrift.time.TimeService:
+    endpoint: https://thrift-bridge.example.com/time-service/tapi/currentTime
