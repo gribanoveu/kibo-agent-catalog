@@ -215,6 +215,17 @@
       "path": "mcp/testops.json"
     },
     {
+      "id": "thrift-bridge",
+      "kind": "mcp",
+      "name": "Thrift bridge",
+      "description": "Thrift services for an agent, through the thrift-rest-bridge JSON gateway: 3 tools — list_services lists the services the config allows with their operations, describe_operation returns an operation's argument template plus whether it takes userData, call_operation calls it. Runs the MIT package @gribanoveu/mcp-thrift-bridge (github.com/gribanoveu/mcp-thrift-bridge) with npx, Node 20+; it talks only to the bridge URL written in its config file — no token of its own, no other host. The config is .kibo/thrift-bridge.yaml in the open folder (this entry's MCP_THRIFT_CONFIG, relative to where the server starts, so the same value works on any machine and needs no home directory in it); a template comes with the entry as mcp/thrift-bridge.config.example.yaml and the install writes it there where nothing is there yet — fill in your bridge URL, userData defaults and the services with their endpoints, and the server starts. services is the whole whitelist: a service left out of it does not appear in list_services and describe_operation and call_operation refuse it, and the endpoint travels with the call from that file by service FQCN — the model chooses a service and an operation, never a URL. userData goes with the call only when the operation's template has userData: non-empty values from the config come along, id and customerId the model may override, authorizedApplicationId and projectId it may not, and ip is the first non-loopback IPv4 of the machine (10.0.0.0 when there is none). A null in the config only leaves the field out — the call is not blocked, the operation's own schema says whether it needs the field. Without the config file the server does not start.",
+      "rev": "1",
+      "path": "mcp/thrift-bridge.json",
+      "projectFiles": {
+        "MCP_THRIFT_CONFIG": "mcp/thrift-bridge.config.example.yaml"
+      }
+    },
+    {
       "id": "block-force-push",
       "kind": "hooks",
       "name": "Block force push",
